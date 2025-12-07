@@ -1,0 +1,10 @@
+FIRST I AM CREATE FOLDER IN C DRIVE
+C:\job_application_project
+
+Create a Virtual Environment
+cd C:\job_application_project
+python -m venv venv
+venv\Scripts\activate
+
+nstall Flask and PostgreSQL Driver
+pip install flask psycopg2-binary

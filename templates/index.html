@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Advanced Application Form</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Urbanist', sans-serif;
+    background: radial-gradient(circle at top, #2b86c5 0, #1a1a2e 40%, #000 100%);
+    color: #f5f7ff;
+    overflow: hidden;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.6;
+    animation: float 12s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .orb.one { width: 260px; height: 260px; background: #ff6cab; top: -40px; left: -40px; }
+  .orb.two { width: 320px; height: 320px; background: #7367f0; bottom: -80px; right: -60px; animation-delay: 2s; }
+
+  @keyframes float {
+    0% { transform: translate3d(0,0,0); }
+    100% { transform: translate3d(30px,-30px,0); }
+  }
+
+  .form-shell { position: relative; width: min(420px, 92vw); z-index: 1; }
+
+  .card {
+    position: relative;
+    padding: 32px 30px 34px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.22);
+    overflow: hidden;
+    min-height: 530px;
+  }
+
+  .glow-ring {
+    position: absolute;
+    inset: -70px;
+    border-radius: 40px;
+    background: conic-gradient(from 220deg, rgba(255,255,255,0.15), rgba(255,108,171,0.6), rgba(115,103,240,0.8), rgba(255,255,255,0.2));
+    mix-blend-mode: screen;
+    opacity: 0.25;
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .header { margin-bottom: 20px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148,163,184,0.4); text-transform: uppercase; letter-spacing: 0.08em; }
+  .tag-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 12px #22c55e; }
+
+  h1 { font-size: 22px; margin: 12px 0 2px; letter-spacing: 0.03em; }
+  .sub { font-size: 12px; color: #cbd5f5; }
+
+  form { margin-top: 18px; display: grid; gap: 16px; }
+
+  .field { position: relative; }
+  .field input {
+    width: 100%;
+    padding: 14px 14px 14px 42px;
+    border-radius: 12px;
+    border: 1px solid rgba(148,163,184,0.5);
+    background: rgba(15, 23, 42, 0.55);
+    color: #f9fafb;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, transform 0.1s ease;
+  }
+
+  .field input::placeholder { color: transparent; }
+
+  .field input:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 0 1px rgba(168,85,247,0.8), 0 0 18px rgba(129,140,248,0.6);
+    background: rgba(15, 23, 42, 0.9);
+    transform: translateY(-1px);
+  }
+
+  .field label {
+    position: absolute;
+    left: 42px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #9ca3c7;
+    pointer-events: none;
+    transition: 0.22s ease;
+  }
+
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label {
+    top: 6px;
+    font-size: 10px;
+    color: #a855f7;
+  }
+
+  .icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    opacity: 0.7;
+    fill: #9ca3c7;
+  }
+
+  .row-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; }
+  @media (max-width: 540px) { .row-2 { grid-template-columns: 1fr; } }
+
+  .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .hint { font-size: 11px; color: #a5b4fc; }
+
+  button {
+    border: none;
+    border-radius: 999px;
+    padding: 11px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    color: #0b1020;
+    background: linear-gradient(135deg, #f97316, #ec4899, #6366f1);
+    box-shadow: 0 10px 25px rgba(99,102,241,0.8), 0 0 18px rgba(244,114,182,0.9);
+  }
+
+  .success-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 280px;
+    padding: 30px 24px;
+    background: rgba(28, 39, 63, 0.9);
+    border-radius: 24px;
+    box-shadow: 0 0 30px #6c63ffaa;
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+    color: #90ee90;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .success-message.show {
+    opacity: 1;
+    animation: successFadeIn 1s ease forwards;
+  }
+
+  @keyframes successFadeIn {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+</style>
+</head>
+
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <div class="form-shell">
+    <div class="card" id="formCard">
+      <div class="glow-ring"></div>
+
+      <div class="header">
+        <div class="tag"><span class="tag-dot"></span> LIVE APPLICATION</div>
+        <h1>Join the Team</h1>
+        <div class="sub">Fill in your details to submit your application in seconds.</div>
+      </div>
+
+      <form id="appForm">
+        <div class="field">
+          <input type="text" id="fullname" name="fullname" placeholder=" " required />
+          <label for="fullname">Full Name</label>
+        </div>
+
+        <div class="field">
+          <input type="email" id="email" name="email" placeholder=" " required />
+          <label for="email">Email Address</label>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <input type="tel" id="phone" name="phone" placeholder=" " required />
+            <label for="phone">Phone Number</label>
+          </div>
+
+          <div class="field">
+            <input type="text" id="position" name="position" placeholder=" " required />
+            <label for="position">Position</label>
+          </div>
+        </div>
+
+        <div class="footer">
+          <p class="hint">Your details are securely encrypted.</p>
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+
+      <div class="success-message" id="successMessage">✔️ Successfully Submitted!</div>
+    </div>
+  </div>
+
+<script>
+const form = document.getElementById('appForm');
+const successMessage = document.getElementById('successMessage');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(form);
+
+  try {
+    const response = await fetch("/submit", {
+      method: "POST",
+      body: formData
+    });
+
+    const result = await response.text();
+
+    if (response.ok) {
+      form.style.display = 'none';
+      successMessage.classList.add('show');
+
+      setTimeout(() => {
+        successMessage.classList.remove('show');
+        form.reset();
+        form.style.display = '';
+      }, 3500);
+    } else {
+      alert("Error: " + result);
+    }
+
+  } catch (err) {
+    alert("Request failed: " + err);
+  }
+});
+</script>
+
+</body>
+</html>
